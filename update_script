@@ -1,0 +1,10 @@
+helm upgrade rancher-thaipd rancher/2.9.3  --kube-insecure-skip-tls-verify --namespace cattle-system --kubeconfig ./kubeconf/local.yaml\
+  --namespace cattle-system \
+  --version 2.9.3 \
+  --set auditLog.image.repository="rancher/mirrored-bci-micro" \
+  --set auditLog.image.tag=15.6.24.2 \
+  --set rancherImage=rancher/rancher \
+  --set rancherImageTag=v2.9.3 \
+  --set postDelete.image.repository=rancher/shell \
+  --set postDelete.image.tag=v0.2.2 \
+  --reuse-values
